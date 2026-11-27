@@ -1,0 +1,28 @@
+/* ATOM 0.5 — compact, content-first layouts */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.page-main{margin-top:0;margin-bottom:0;padding-top:24px;padding-bottom:16px;min-width:0}
+[data-page=home]{justify-content:flex-start}
+[data-page=home] .hero{min-height:0;padding:0 0 12px;align-items:center}
+[data-page=home] .hero-copy{padding:0}
+[data-page=home] .eyebrow{margin-bottom:20px}
+.experience-list{margin-bottom:0}
+.experience-entry:first-child{padding-top:0}
+.experience-entry:last-child{padding-bottom:24px}
+.showcase-list{display:grid;gap:0}
+.showcase-entry{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4.5vw,64px);align-items:start;border-bottom:1px solid var(--line);padding:32px 0}
+.showcase-entry:first-child{padding-top:0}
+.showcase-entry:last-child{padding-bottom:24px}
+.showcase-figure{min-width:0;margin:0}
+.showcase-figure .project-art,.showcase-figure .research-art{display:block;width:100%;height:auto;aspect-ratio:300/170;margin:0;border:1px solid var(--line);border-radius:0}
+.showcase-figure figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:var(--muted);font-size:9px}
+.showcase-copy{min-width:0;padding:3px 0}
+.showcase-category{color:var(--accent);margin-bottom:10px}
+.showcase-copy h2{font-size:clamp(1.75rem,3.25vw,2.8rem);line-height:1.1;margin:0 0 14px;letter-spacing:-.045em;overflow-wrap:break-word}
+.showcase-description{color:var(--muted);max-width:58ch;line-height:1.65}
+.showcase-meta{margin:18px 0 12px;display:grid;gap:8px}
+.showcase-meta div{display:grid;grid-template-columns:85px minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding-top:8px;font-size:13px}
+.showcase-meta dt{color:var(--muted)}.showcase-meta dd{margin:0;overflow-wrap:anywhere}
+.coming-soon{min-height:0;justify-content:flex-start;padding:30px 0 16px}
+.coming-soon h1{font-size:clamp(2.4rem,6vw,4.5rem);margin:8px 0 12px}
+@media(max-width:800px){.page-main{padding-top:18px}.showcase-entry{grid-template-columns:1fr;gap:20px;padding:24px 0}.showcase-figure{max-width:540px}.showcase-copy h2{font-size:clamp(1.75rem,6vw,2.5rem)}.coming-soon{padding:16px 0}.experience-entry:first-child{padding-top:0}}
+

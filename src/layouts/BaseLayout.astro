@@ -1,0 +1,19 @@
+---
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+interface Props { current: string; title: string; }
+const { current, title } = Astro.props;
+const descriptions: Record<string,string> = {home:"Raghu Ram Sai Lingutla — data engineer and experimental developer.", work:"Professional experience in data engineering at Psiog Digital.", projects:"Machine learning projects and published research by Raghu Ram Sai Lingutla.", about:"A personal collection of film, music and things worth remembering.", blog:"My little brain cells are still thinking about this."};
+const description = title === 'Federated YOLO' ? 'A federated-learning simulation for YOLO object detection on KITTI.' : title === 'Sentiment analysis' ? 'An introduction to published research on sentiment analysis in movie reviews.' : descriptions[current] || descriptions.home;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const social = Astro.site ? new URL(import.meta.env.BASE_URL.replace(/\/$/, '') + '/social.png', Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="en" data-theme="analog"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta property="og:type" content="website"/><meta property="og:title" content={`${title} | ATOM`}/><meta property="og:description" content={description}/><meta name="twitter:card" content="summary_large_image"/>{canonical && <link rel="canonical" href={canonical}/>} {canonical && <meta property="og:url" content={canonical}/>} {social && <meta property="og:image" content={social}/>}<title>{title} | ATOM</title><link rel="icon" href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/favicon.svg"} type="image/svg+xml"/><script is:inline>try { const t=localStorage.getItem('atom-theme'); document.documentElement.dataset.theme = ['analog','midnight','industrial'].includes(t) ? t : 'analog'; } catch {}</script></head><body><a class="skip" href="#main">Skip to content</a><Navbar current={current} /><main id="main" class="wrap page-main" data-page={current}><slot /></main><Footer /><script>
+import { animate } from 'animejs';
+import { setup } from '../scripts/site';
+import { setupAmbient } from '../scripts/ambient';
+setup((target) => animate(target, {opacity:[.75,1], translateY:[3,0], duration:420, ease:'outQuad'}));
+setupAmbient((clock, duration, paint) => animate(clock, {phase:1, duration, loop:true, autoplay:false, ease:'linear', frameRate:30, onUpdate:()=>paint(clock.phase)}));
+</script><script is:inline src={import.meta.env.BASE_URL.replace(/\/$/, "") + "/effects.js"} defer></script></body></html>
