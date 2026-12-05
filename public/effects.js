@@ -12,11 +12,11 @@
   if (!rc) return;
   let aw=0, ah=0, rw=0, rh=0, scale=1, frame=0, last=0, elapsed=0, artVisible=true, waves=[];
   let colors={};
-  const palette=()=>{const s=getComputedStyle(root); colors=Object.fromEntries(['paper','ink','accent','signal','art-shadow'].map(k=>[k,s.getPropertyValue('--'+k).trim()]));};
+  const palette=()=>{const s=getComputedStyle(root); colors=Object.fromEntries(['paper','ink','accent','signal','muted'].map(k=>[k,s.getPropertyValue('--'+k).trim()]));};
   const paused=()=>media.matches||root.classList.contains('motion-off');
   const hash=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n);};
   function size(){scale=Math.min(2,devicePixelRatio||1);rw=innerWidth;rh=innerHeight;ripple.width=Math.round(rw*scale);ripple.height=Math.round(rh*scale);rc.setTransform(scale,0,0,scale,0,0);if(art&&ctx){const b=art.getBoundingClientRect();aw=b.width;ah=b.height;art.width=Math.max(1,Math.round(aw*scale));art.height=Math.max(1,Math.round(ah*scale));ctx.setTransform(scale,0,0,scale,0,0);} palette();renderArt(elapsed);}
-  function renderArt(ms){if(!ctx||!aw||!ah)return;ctx.clearRect(0,0,aw,ah); const t=ms/1000, phase=t*Math.PI*2/13.6;
+  function renderArt(ms){if(!ctx||!aw||!ah)return;ctx.clearRect(0,0,aw,ah); const theme=root.dataset.theme, t=ms/1000, phase=t*Math.PI*2/13.6;
     const spacing=Math.max(7,Math.min(11,aw/66)), sx=spacing, sy=spacing*1.12, cols=Math.floor(aw/sx), rows=Math.floor(ah/sy), ox=(aw-cols*sx)/2, oy=(ah-rows*sy)/2;
     const u=Math.min(aw,ah), R=u*.255, cx=aw*.5,cy=ah*.49;
     // Smooth split, long drift, asymmetrical return; never a hard reset.
@@ -33,9 +33,9 @@
       const v=Math.max(0,Math.min(1,(field-.34)/.82));
       const band=Math.sin(px*.041+py*.027+t*.72)+Math.cos(py*.055-t*.6), highlight=(px+py)*-.0028;
       const hot=band+highlight+n*.65>0.42;
-      const c=hot?colors.accent:colors['art-shadow'];
+      const c=theme==='industrial'?(hot?colors.signal:colors.ink):hot?colors.accent:colors.ink;
       ctx.globalAlpha=.24+Math.pow(v,.62)*.72;ctx.fillStyle=c;ctx.fillRect(x-sx*.46,y-sy*.45,sx*.92,sy*.9);
-      ctx.globalAlpha=.67+v*.28;ctx.fillStyle=hot?colors.paper:colors.ink;
+      ctx.globalAlpha=.67+v*.28;ctx.fillStyle=hot?colors.paper:(theme==='analog'?colors.paper:colors.paper);
       let ch=glyphs[Math.min(glyphs.length-1,Math.floor(v*(glyphs.length-1)+n*1.4))];if(n>.82)ch=digits[(Math.floor(n*100)+Math.floor(t*1.6))%10];ctx.fillText(ch,x,y);
     }
     // Sparse orbit fragments, not a second continuous decorative loop.
@@ -55,7 +55,7 @@
   function start(){if(!frame&&!paused()&&!document.hidden&&((art&&artVisible)||waves.length))frame=requestAnimationFrame(tick);}
   function sync(){palette();renderArt(elapsed);if(paused()||document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;last=0;waves=[];rc.clearRect(0,0,rw,rh);}else start();}
   document.addEventListener('click',e=>{if(paused()||e.button!==0||e.target.closest('a,button,input,select,textarea,label,summary,[role="button"]')||e.detail===0||getSelection()?.toString())return;waves.push({x:e.clientX,y:e.clientY,start:performance.now()});waves=waves.slice(-3);start();});
-  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class']});
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['class','data-theme']});
   media.addEventListener('change',sync);document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('page-hidden',document.hidden);sync()});addEventListener('resize',size,{passive:true});
   if(art){new ResizeObserver(size).observe(art);new IntersectionObserver(entries=>{artVisible=entries[0].isIntersecting;start();}).observe(art);}
   size();start();

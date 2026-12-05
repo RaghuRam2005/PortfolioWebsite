@@ -5,6 +5,6 @@
 .record figcaption{position:relative;padding-right:25px}
 .record-spinner{position:absolute;top:3px;right:2px;width:17px;height:17px;border-radius:50%;border:1px solid var(--ink);background:repeating-radial-gradient(circle,transparent 0 2px,var(--line) 2.5px 3px);opacity:.65;pointer-events:none}
 .record-spinner:after{content:"";position:absolute;left:7px;top:1px;width:2px;height:4px;border-radius:1px;background:var(--accent)}
-
+html[data-theme=midnight] .ambient-pipeline,html[data-theme=midnight] .ambient-cloud{filter:drop-shadow(0 0 3px var(--signal))}
 .motion-off .ambient-pipeline .pipeline-packet,.motion-off .ambient-cloud .cloud-packet,.motion-off .ambient-comet{opacity:0!important}
 @media(prefers-reduced-motion:reduce){.ambient-pipeline .pipeline-packet,.ambient-cloud .cloud-packet,.ambient-comet{opacity:0!important}}
