@@ -3,16 +3,12 @@ export function setup(entrance?: Entrance) {
   const root=document.documentElement;
   const media=window.matchMedia('(prefers-reduced-motion: reduce)');
   const motion=document.querySelector<HTMLButtonElement>('#motion');
-  const themes=['analog','midnight','industrial'];
   const params=new URLSearchParams(location.search);
   const offline=location.protocol==='file:' || /\.html$/.test(location.pathname);
   let paused=media.matches;
   try {paused=paused || localStorage.getItem('atom-motion')==='paused'} catch {}
   if(offline && params.has('motion')) paused=media.matches||params.get('motion')==='paused';
   let entranceAnimation: {cancel:()=>void}|undefined;
-  const setTheme=(value:string)=>{if(!themes.includes(value))value='analog';root.dataset.theme=value;document.querySelectorAll<HTMLButtonElement>('.swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===value)));try{localStorage.setItem('atom-theme',value)}catch{}};
-  setTheme((offline?params.get('ink'):null)||root.dataset.theme||'analog');
-  document.querySelectorAll<HTMLButtonElement>('.swatch').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme||'analog')));
   const stages=Array.from(document.querySelectorAll<HTMLElement>('.fission-stage,.neuron-stage'));
   const play=(stage:HTMLElement)=>{if(paused||media.matches||document.hidden)return;stage.classList.remove('is-playing');void stage.offsetWidth;stage.classList.add('is-playing');};
   const stop=()=>{stages.forEach(s=>s.classList.remove('is-playing'));entranceAnimation?.cancel();entranceAnimation=undefined;};
@@ -25,7 +21,7 @@ export function setup(entrance?: Entrance) {
   const stage=document.querySelector<HTMLElement>('#art-stage');
   stage?.addEventListener('pointermove',e=>{if(paused||media.matches||e.pointerType==='touch')return;const r=stage.getBoundingClientRect();stage.style.setProperty('--mx',`${(e.clientX-r.left)/r.width*100}%`);stage.style.setProperty('--my',`${(e.clientY-r.top)/r.height*100}%`)});
   stage?.addEventListener('pointerleave',()=>{stage.style.removeProperty('--mx');stage.style.removeProperty('--my')});
-  if(offline)document.addEventListener('click',e=>{const a=(e.target as Element)?.closest<HTMLAnchorElement>('a[data-route]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const u=new URL(a.href,location.href);u.searchParams.set('ink',root.dataset.theme||'analog');u.searchParams.set('motion',paused?'paused':'running');a.href=u.href;});
+  if(offline)document.addEventListener('click',e=>{const a=(e.target as Element)?.closest<HTMLAnchorElement>('a[data-route]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const u=new URL(a.href,location.href);u.searchParams.set('motion',paused?'paused':'running');a.href=u.href;});
   setupScenes(offline);
   const trace=document.querySelector<HTMLButtonElement>('#trace-round'),status=document.querySelector('#round-status'),study=document.querySelector<HTMLElement>('.case-study');let round=0;
   trace?.addEventListener('click',()=>{if(!study||!status)return;round=round%4+1;study.dataset.round=String(round);status.textContent=['','1 / Each client trains on its own local data.','2 / Clients send model updates, not raw data.','3 / The server aggregates the updates.','4 / The updated global model is returned for the next round.'][round];trace.textContent=round===4?'Trace again ↺':'Next step →';});

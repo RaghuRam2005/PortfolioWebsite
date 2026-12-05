@@ -5,3 +5,7 @@
 .record-placeholder strong{font-family:Georgia,serif;font-size:clamp(.85rem,2vw,1.2rem);line-height:1.15}.record-placeholder small{font:9px monospace;color:var(--muted)}
 .record-disc{display:block;width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--paper) 0 4%,var(--accent) 5% 22%,var(--ink) 23% 27%,transparent 28% 29%,var(--ink) 30% 43%,transparent 44% 45%,var(--ink) 46% 100%);border:1px solid var(--ink)}
 .record-cover{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain;opacity:0;background:var(--paper)}.record[data-cover=true] .record-cover{opacity:1}.record[data-cover=true] .record-placeholder{visibility:hidden}.record figcaption a{color:inherit;text-decoration:none}.record figcaption a:hover{text-decoration:underline}.record-art:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+.source-frame, .record-cover {
+  filter: url("#archive-palette");
+}
