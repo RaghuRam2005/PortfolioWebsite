@@ -12,7 +12,7 @@
   if (!rc) return;
   let aw=0, ah=0, rw=0, rh=0, scale=1, frame=0, last=0, elapsed=0, artVisible=true, waves=[];
   let colors={};
-  const palette=()=>{const s=getComputedStyle(root); colors=Object.fromEntries(['paper','ink','accent','signal'].map(k=>[k,s.getPropertyValue('--'+k).trim()]));};
+  const palette=()=>{const s=getComputedStyle(root); colors=Object.fromEntries(['paper','ink','accent','signal','art-shadow'].map(k=>[k,s.getPropertyValue('--'+k).trim()]));};
   const paused=()=>media.matches||root.classList.contains('motion-off');
   const hash=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n);};
   function size(){scale=Math.min(2,devicePixelRatio||1);rw=innerWidth;rh=innerHeight;ripple.width=Math.round(rw*scale);ripple.height=Math.round(rh*scale);rc.setTransform(scale,0,0,scale,0,0);if(art&&ctx){const b=art.getBoundingClientRect();aw=b.width;ah=b.height;art.width=Math.max(1,Math.round(aw*scale));art.height=Math.max(1,Math.round(ah*scale));ctx.setTransform(scale,0,0,scale,0,0);} palette();renderArt(elapsed);}
@@ -33,9 +33,9 @@
       const v=Math.max(0,Math.min(1,(field-.34)/.82));
       const band=Math.sin(px*.041+py*.027+t*.72)+Math.cos(py*.055-t*.6), highlight=(px+py)*-.0028;
       const hot=band+highlight+n*.65>0.42;
-      const c=hot?colors.accent:colors.ink;
+      const c=hot?colors.accent:colors['art-shadow'];
       ctx.globalAlpha=.24+Math.pow(v,.62)*.72;ctx.fillStyle=c;ctx.fillRect(x-sx*.46,y-sy*.45,sx*.92,sy*.9);
-      ctx.globalAlpha=.67+v*.28;ctx.fillStyle=hot?colors.ink:colors.paper;
+      ctx.globalAlpha=.67+v*.28;ctx.fillStyle=hot?colors.paper:colors.ink;
       let ch=glyphs[Math.min(glyphs.length-1,Math.floor(v*(glyphs.length-1)+n*1.4))];if(n>.82)ch=digits[(Math.floor(n*100)+Math.floor(t*1.6))%10];ctx.fillText(ch,x,y);
     }
     // Sparse orbit fragments, not a second continuous decorative loop.

@@ -31,7 +31,7 @@ Original scene stills and album covers are **not included**: network downloads f
 - `public/resume.pdf` is the original supplied LaTeX resume compiled to one page; source in `docs/resume.tex`. It contains your original public-facing contact details including phone number. Review these before deployment; replace the PDF to update it.
 - `src/pages/projects/` contains two lightweight detail pages. Federated YOLO has a conceptual interactive training round, not a real simulation or benchmark. The research page deliberately omits unverified methods and results pending the full paper.
 - The main Work copy is unchanged; the large SVG background paths were replaced with a reusable pattern. Existing technology tags remain.
-- Cream, Ink, and Orchid Pink form the site palette. The motion control respects the operating system’s reduced-motion preference.
+- Plum Ink, Warm Cream, and Muted Orchid form the site palette. The motion control respects the operating system’s reduced-motion preference.
 - `src/styles/` organizes foundation, navigation, layout, Work, Projects, archive, scenes, artwork, refinement and motion. The existing cascade is largely preserved; a full CSS refactor and complete WCAG audit are later tasks.
 
 ## Checks performed during authoring
