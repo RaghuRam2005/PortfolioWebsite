@@ -12,7 +12,7 @@ export function setup(entrance?: Entrance) {
   const stages=Array.from(document.querySelectorAll<HTMLElement>('.fission-stage,.neuron-stage'));
   const play=(stage:HTMLElement)=>{if(paused||media.matches||document.hidden)return;stage.classList.remove('is-playing');void stage.offsetWidth;stage.classList.add('is-playing');};
   const stop=()=>{stages.forEach(s=>s.classList.remove('is-playing'));entranceAnimation?.cancel();entranceAnimation=undefined;};
-  const update=()=>{root.classList.toggle('motion-off',paused||media.matches);if(motion){motion.textContent=paused||media.matches?'▶':'Ⅱ';motion.title=media.matches?'Motion disabled by system preference':paused?'Resume motion':'Pause motion';motion.setAttribute('aria-label',motion.title);motion.setAttribute('aria-pressed',String(paused||media.matches));}if(paused||media.matches)stop();};
+  const update=()=>{root.classList.toggle('motion-off',paused||media.matches);if(motion){motion.textContent=paused||media.matches?'▸':'Ⅱ';motion.title=media.matches?'Motion disabled by system preference':paused?'Resume motion':'Pause motion';motion.setAttribute('aria-label',motion.title);motion.setAttribute('aria-pressed',String(paused||media.matches));}if(paused||media.matches)stop();};
   update();
   if(!paused&&!media.matches){stages.forEach(play);if(entrance&&document.querySelector('.hero-copy'))entranceAnimation=entrance('.hero-copy',{opacity:[.75,1],translateY:[3,0],duration:420,ease:'outQuad'});}
   stages.forEach(stage=>stage.querySelector<HTMLButtonElement>('[data-replay]')?.addEventListener('click',()=>play(stage)));
