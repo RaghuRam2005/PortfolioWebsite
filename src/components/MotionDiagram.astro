@@ -1,0 +1,29 @@
+
+---
+interface Props { kind: "pipeline" | "cloud" | "federated" | "sentiment" }
+const { kind } = Astro.props;
+const config = {
+ pipeline: {title:"DATA PIPELINE", nodes:["SOURCE","ETL / SSIS","WAREHOUSE"], sub:["INGEST","VALIDATE","DELIVER"]},
+ cloud: {title:"APPLICATION STACK",nodes:["REACT","C# / API","AWS"],sub:["INTERFACE","SERVICE","CLOUD"]},
+ federated: {title:"FEDERATED VISION",nodes:["LOCAL TRAIN","AGGREGATE","NEW MODEL"],sub:["CLIENTS","SERVER","CLIENTS"]},
+ sentiment: {title:"SENTIMENT ANALYSIS",nodes:["MOVIE REVIEW","CLASSIFY","SENTIMENT"],sub:["TEXT","+ / ~ / −","OUTPUT"]}
+}[kind];
+const xs=[76,180,284];
+---
+<svg class="motion-diagram" data-diagram={kind} viewBox="0 0 360 222" role="img" aria-label={config.title + ": " + config.nodes.join(" to ")}>
+ <rect x="0" y="0" width="360" height="222" fill="var(--paper)"/>
+ <g stroke="var(--line)" stroke-width=".5" opacity=".65">{Array.from({length:16},(_,i)=><path d={`M${i*24} 0v222`}/>)}{Array.from({length:10},(_,i)=><path d={`M0 ${i*24}h360`}/>)}</g>
+ <text x="17" y="22" class="diagram-meta">{config.title} / FIG.</text>
+ <path d="M76 105H284" stroke="var(--line)" stroke-width="2" fill="none"/>
+ <path data-flow d="M76 105H284" stroke="var(--signal)" stroke-width="2" fill="none" stroke-dasharray="208" stroke-dashoffset="0"/>
+ {xs.map((x,i)=><g data-node>
+   <rect data-node-box x={x-44} y="72" width="88" height="66" rx="5" fill="var(--paper)" stroke="var(--ink)"/>
+   <text x={x} y="94" text-anchor="middle" class="diagram-index">0{i+1}</text>
+   <text x={x} y="113" text-anchor="middle" class="diagram-label">{config.nodes[i]}</text>
+   <text x={x} y="153" text-anchor="middle" class="diagram-meta">{config.sub[i]}</text>
+ </g>)}
+ <circle data-signal cx="76" cy="105" r="4" fill="var(--signal)" opacity="0"/>
+ <path d="M17 181H343" stroke="var(--line)" stroke-dasharray="2 3"/>
+ <text data-diagram-status x="17" y="200" class="diagram-meta">01 → 02 → 03 / CONCEPTUAL</text>
+ <text x="343" y="200" text-anchor="end" class="diagram-meta">ATOM / 02</text>
+</svg>
