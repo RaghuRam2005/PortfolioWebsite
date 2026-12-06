@@ -1,7 +1,5 @@
-# Edition 02
+# Portfolio refinement
 
-Inspired by the supplied recordings: a swimming koi displacing receipt-like text; elastic navigation labels. Original procedural Canvas art, not copied footage. Midnight is the new default; the v2 storage key deliberately resets older automatically persisted themes once. Analog and Industrial remain available.
+Original navigation and illustrated work/project plates restored. Removed decorative editorial labels. New interactive SVG instrument uses Anime.js with grid, orbit and wave modes. Existing diagrams are enhanced with timed playback and manual step controls. About uses the existing film images in a spacious sticky scrolling gallery with fixed-duration scene transitions. No wheel interception or forced scroll. Soundtrack panel offers provider embeds when available; the active film changes the selection, but playback requires provider interaction and may be region-restricted. No unlicensed audio bundled. Two titles have soundtrack information links instead of verified embeds. Original album shelf and theme-specific motifs remain. Midnight stays default.
 
-The technical diagrams are conceptual, not measurements. The federated diagram summarizes local training, aggregation, and redistribution; the existing case study retains more detail. The About page has theme-specific motifs and a click-to-load third-party Apple Music player plus Bandcamp link. Provider availability/subscription may restrict playback. No copyrighted audio bundled, no autoplay. 
-
-Review locally: npm ci, npm run check, npm run build, npm run dev. Verify desktop/mobile, all themes, reduced motion, motion toggle, keyboard navigation, diagrams, player, and project links. 
+Check: npm ci; npm run check; npm run build; npm run dev. Verify keyboard, mobile, reduced motion, theme switching, every illustration, and audio player.

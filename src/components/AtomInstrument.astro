@@ -1,0 +1,21 @@
+
+---
+const ticks=Array.from({length:60},(_,i)=>i);
+const count=72;
+---
+<figure class="atom-instrument" aria-label="Interactive geometric instrument">
+ <div class="instrument-screen">
+  <svg viewBox="0 0 480 430" role="img" aria-label="A collection of points forming a grid, orbital system or wave">
+   <defs><radialGradient id="instrument-glow"><stop offset="0" stop-color="var(--accent)" stop-opacity=".12"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient><pattern id="instrument-paper" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="var(--line)"/></pattern></defs>
+   <rect x="12" y="12" width="456" height="406" rx="6" fill="url(#instrument-paper)"/>
+   <circle cx="240" cy="215" r="172" fill="url(#instrument-glow)"/>
+   <g class="instrument-ticks" stroke="var(--muted)" stroke-width=".7">{ticks.map(i=><line x1="240" y1={i%5===0?43:47} x2="240" y2="53" transform={`rotate(${i*6} 240 215)`} opacity={i%5===0?.75:.3}/>)}</g>
+   <g fill="none" stroke="var(--line)"><circle cx="240" cy="215" r="160"/><circle cx="240" cy="215" r="120" stroke-dasharray="2 5"/><path d="M65 215H415M240 40V390" stroke-dasharray="2 6"/><path d="M18 40V18h22m400 0h22v22M18 390v22h22m400 0h22v-22"/></g>
+   <g data-atom-links stroke="var(--accent)" stroke-width=".65" opacity=".35">{Array.from({length:24},()=><line x1="240" y1="215" x2="240" y2="215"/>)}</g>
+   <g data-atom-points>{Array.from({length:count},(_,i)=><circle cx={128+(i%9)*28} cy={117+Math.floor(i/9)*28} r={i%9===4?4:2.5} fill={i%5===0?"var(--signal)":"var(--ink)"}/>)}</g>
+   <g data-atom-center fill="none" stroke="var(--signal)"><circle cx="240" cy="215" r="10" opacity=".55"/><path d="M234 215h12m-6-6v12"/></g>
+   <g fill="var(--muted)" font-family="monospace" font-size="9"><text x="28" y="32">X</text><text x="450" y="32" text-anchor="end">Y</text><text x="28" y="402">∴</text><text x="450" y="402" text-anchor="end" data-atom-readout>072</text></g>
+  </svg>
+ </div>
+ <div class="instrument-controls" role="group" aria-label="Shape of the instrument"><button type="button" data-atom-mode="0" aria-pressed="true">Grid</button><button type="button" data-atom-mode="1" aria-pressed="false">Orbit</button><button type="button" data-atom-mode="2" aria-pressed="false">Wave</button><button type="button" data-atom-replay aria-label="Replay shape transition" title="Replay transition">↺</button></div>
+</figure>

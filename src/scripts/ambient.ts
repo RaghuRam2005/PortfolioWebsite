@@ -22,7 +22,7 @@ export function setupAmbient(factory:Factory=nativeDriver){
     regions.push({el,driver,visible:false,active:false,paint,still});
   }
   const pipeline=document.querySelector('.ambient-pipeline');
-  if(pipeline){const packets=Array.from(pipeline.querySelectorAll('.pipeline-packet')),halos=Array.from(pipeline.querySelectorAll('.pipeline-halo'));
+  if(pipeline&&!pipeline.closest('figure')?.querySelector('[data-diagram-play]')){const packets=Array.from(pipeline.querySelectorAll('.pipeline-packet')),halos=Array.from(pipeline.querySelectorAll('.pipeline-halo'));
     register(pipeline.closest('figure'),5900,t=>{
       packets.forEach((el,i)=>{const u=clamp((t-[.04,.43][i])/[.37,.43][i]);const x=115+170*i+170*u;
         const startY=86+15*i, y=startY+15*u-56*4*u*(1-u)*.5;
@@ -32,7 +32,7 @@ export function setupAmbient(factory:Factory=nativeDriver){
     });
   }
   const cloud=document.querySelector('.ambient-cloud');
-  if(cloud){const layers=Array.from(cloud.closest('svg')?.querySelectorAll('.cloud-layer')||[]),packets=Array.from(cloud.querySelectorAll('.cloud-packet'));
+  if(cloud&&!cloud.closest('figure')?.querySelector('[data-diagram-play]')){const layers=Array.from(cloud.closest('svg')?.querySelectorAll('.cloud-layer')||[]),packets=Array.from(cloud.querySelectorAll('.cloud-packet'));
     register(cloud.closest('figure'),6800,t=>{
       const breath=Math.sin(Math.PI*t)**2;
       layers.forEach((el,i)=>{const drift=(i-1)*11*breath+Math.sin(2*Math.PI*t+i*.65)*1.4*breath;attr(el,'transform',`translate(0 ${drift.toFixed(2)})`);});
